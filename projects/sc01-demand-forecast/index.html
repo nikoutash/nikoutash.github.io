@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Niko | Business Analysis Portfolio</title>
+<meta name="description" content="Independent case studies in supply chain, analytics, finance and operations, with downloadable briefs and workbooks.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f7f8fa; --surface:#ffffff; --ink:#1b2a41; --muted:#5b6677;
+  --line:#dfe4ec; --grid:#e8ecf2; --accent:#0b6e6e; --accent-ink:#ffffff; --tint:#e4f2f1;
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --sans:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#10161f; --surface:#171f2b; --ink:#e6ebf2; --muted:#9aa6b8;
+    --line:#2a3546; --grid:#1b2431; --accent:#5cc4c0; --accent-ink:#0b1a1a; --tint:#173033;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:960px;margin:0 auto;padding:0 24px}
+
+/* hero: a spreadsheet grid is the one memorable device */
+.hero{
+  background-color:var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:32px 32px;
+  border-bottom:1px solid var(--line);
+  padding:72px 0 56px;
+}
+.hero h1{font:600 clamp(2.1rem,5.5vw,3.4rem)/1.12 var(--serif);margin:0 0 18px;max-width:18ch;letter-spacing:-.01em}
+.hero p{margin:0 0 28px;max-width:58ch;font-size:1.12rem;color:var(--muted)}
+.hero p strong{color:var(--ink);font-weight:500}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:12px 22px;border-radius:6px;font-weight:600;text-decoration:none;border:2px solid var(--accent);font-size:1rem}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.ghost{color:var(--accent);background:var(--surface)}
+.btn.ghost:hover{background:var(--tint)}
+
+.note{background:var(--tint);border-bottom:1px solid var(--line);padding:14px 0;font-size:.95rem}
+.note p{margin:0}
+
+main{padding:48px 0 72px}
+h2{font:600 1.7rem/1.2 var(--serif);margin:0 0 6px}
+.sub{margin:0 0 24px;color:var(--muted)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.chip{font:500 .95rem var(--sans);padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.chip:hover{border-color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.count{color:var(--muted);font-size:.92rem;margin:0 0 10px}
+
+/* project list reads like a ledger: one row per case */
+.ledger{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--surface);overflow:hidden}
+.row{display:grid;grid-template-columns:78px 1fr auto;gap:18px;align-items:start;padding:20px 22px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row:hover{background:var(--tint)}
+.pid{font:600 .95rem/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--accent)}
+.row h3{font:600 1.18rem/1.35 var(--serif);margin:0 0 4px}
+.row h3 a{text-decoration:none}
+.row h3 a:hover{text-decoration:underline}
+.row p{margin:0 0 10px;color:var(--muted);font-size:.98rem;max-width:62ch}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:.82rem;padding:2px 10px;border-radius:4px;background:var(--paper);border:1px solid var(--line);color:var(--muted)}
+.open{font-weight:600;color:var(--accent);text-decoration:none;white-space:nowrap;padding-top:2px}
+.open:hover{text-decoration:underline}
+.empty{padding:36px 24px;text-align:center;color:var(--muted)}
+.empty strong{display:block;color:var(--ink);font:600 1.2rem var(--serif);margin-bottom:6px}
+
+footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:.92rem;color:var(--muted)}
+footer p{margin:0 0 6px;max-width:70ch}
+
+@media (max-width:640px){
+  body{font-size:16px}
+  .hero{padding:48px 0 40px}
+  .row{grid-template-columns:1fr;gap:6px;padding:18px}
+  .open{padding-top:4px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Business analysis you can open, check and download.</h1>
+    <p>I’m <strong>Niko Utash</strong>, based in Los Angeles. This site holds independent case studies in supply chain, analytics, finance and operations. Each one has the assumptions, a working model and a short written recommendation.</p>
+    <div class="actions">
+      <a class="btn primary" href="resume/Nikolaus_Utash_Resume.pdf" download>Download resume (PDF)</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/nikolaus-utash" rel="noopener">LinkedIn profile</a>
+    </div>
+  </div>
+</header>
+
+<div class="note">
+  <div class="wrap">
+    <p><strong>How to read these:</strong> every project is an independent practice case built on synthetic or public data. None is work for an employer or client, and modeled results are not achieved results.</p>
+  </div>
+</div>
+
+<main id="projects">
+  <div class="wrap">
+    <h2>Case studies</h2>
+    <p class="sub">Choose a skill area to narrow the list. Each case opens to a one-page summary with downloads.</p>
+    <div class="filters" id="filters" role="group" aria-label="Filter by skill area"></div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <ul class="ledger" id="ledger"></ul>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Files on this site can be downloaded without an account. Formulas in each workbook are left visible so every result can be recalculated.</p>
+    <p>Code and files: <a href="https://github.com/nikoutash/nikoutash.github.io">github.com/nikoutash/nikoutash.github.io</a></p>
+  </div>
+</footer>
+
+<script>
+/* To publish a case: upload its folder under /projects/<slug>/ and change live to true. */
+const AREAS = ["Supply chain","Analytics","Finance","Operations"];
+const PROJECTS = [
+  {id:"SC01", area:"Supply chain", slug:"sc01-demand-forecast", live:true,
+   title:"Demand forecast, accuracy report and S&OP review",
+   blurb:"Compares three forecasting methods on a holdout period, measures WAPE and bias, and closes with a monthly review deck.",
+   tags:["Demand planning","S&OP","Excel"]},
+  {id:"SC03", area:"Supply chain", slug:"sc03-safety-stock-mrp", live:false,
+   title:"Safety stock, reorder points and six-week MRP",
+   blurb:"Replenishment model with service-level scenarios and a time-phased material requirements plan.",
+   tags:["Inventory","MRP","Excel"]},
+  {id:"SC04", area:"Supply chain", slug:"sc04-category-strategy-rfq", live:false,
+   title:"Category strategy, RFQ and total landed-cost comparison",
+   blurb:"Five supplier bids scored on landed cost and weighted criteria, with a negotiation plan and award recommendation.",
+   tags:["Procurement","Sourcing","TCO"]},
+  {id:"SC05", area:"Supply chain", slug:"sc05-supplier-control-tower", live:false,
+   title:"Supplier control tower and shortage mitigation",
+   blurb:"Red/amber/green supplier dashboard with ranked shortages and three mitigation scenarios.",
+   tags:["Supplier risk","OTIF","Dashboard"]},
+  {id:"AN01", area:"Analytics", slug:"an01-sql-business-case", live:false,
+   title:"SQL business case with tests",
+   blurb:"Fifteen queries across joins, CTEs and window functions, with checks that confirm the results.",
+   tags:["SQL","Data quality"]},
+  {id:"AN02", area:"Analytics", slug:"an02-power-bi-model", live:false,
+   title:"Power BI sales and inventory model",
+   blurb:"Star-schema model with DAX measures checked against independent Excel totals.",
+   tags:["Power BI","DAX"]},
+  {id:"AN07", area:"Analytics", slug:"an07-requirements-bpmn-uat", live:false,
+   title:"Business requirements, BPMN workflow and UAT cases",
+   blurb:"Current and future process maps, a requirements document and a test workbook tracing each requirement.",
+   tags:["Business analysis","BPMN","UAT"]},
+  {id:"AN08", area:"Analytics", slug:"an08-dmaic-improvement", live:false,
+   title:"DMAIC process improvement case",
+   blurb:"Defines, measures and analyzes an invoice-exception problem, then compares countermeasures and a control plan.",
+   tags:["Lean Six Sigma","Process improvement"]},
+  {id:"AN09", area:"Analytics", slug:"an09-data-quality-audit", live:false,
+   title:"Inspection data audit and remediation",
+   blurb:"Finds and logs defects in a messy dataset, separates safe fixes from items needing review, and reports before and after.",
+   tags:["Data governance","Power Query"]},
+  {id:"FN01", area:"Finance", slug:"fn01-hotel-feasibility", live:false,
+   title:"Hotel site feasibility study",
+   blurb:"Ten-year DCF with occupancy and rate sensitivity for a hypothetical 80-room hotel.",
+   tags:["DCF","Strategy","Real estate"]},
+  {id:"FN02", area:"Finance", slug:"fn02-operating-capex-model", live:false,
+   title:"18-month operating, headcount and capex model",
+   blurb:"Cash runway and capacity trade-offs under base, downside and upside cases.",
+   tags:["FP&A","Capex","Cash flow"]},
+  {id:"FN09", area:"Finance", slug:"fn09-synergy-tracker-100-day", live:false,
+   title:"Post-merger synergy tracker and 100-day plan",
+   blurb:"Ten synergies with owners, costs to achieve and milestones, without double-counting.",
+   tags:["Integration","M&A"]},
+  {id:"FN11", area:"Finance", slug:"fn11-tariff-cogs-cash", live:false,
+   title:"Tariff, COGS and inventory-to-cash forecast",
+   blurb:"Landed-cost bridge for 20 imported parts and its effect on margin and working capital.",
+   tags:["Supply chain finance","Working capital"]},
+  {id:"FN12", area:"Finance", slug:"fn12-consulting-case-sow", live:false,
+   title:"Consulting case, statement of work and implementation plan",
+   blurb:"Issue tree, executive deck, sample SOW and RAID log for a de-identified business problem.",
+   tags:["Consulting","Strategy"]},
+  {id:"OP01", area:"Operations", slug:"op01-schedule-earned-value", live:false,
+   title:"Project schedule, earned-value tracker and change log",
+   blurb:"Twelve-week rollout with critical path, SPI and CPI tracking, and two status reports.",
+   tags:["Project management","Earned value"]},
+  {id:"OP03", area:"Operations", slug:"op03-payroll-reconciliation", live:false,
+   title:"Mock payroll reconciliation",
+   blurb:"Five-tab workbook that catches a deliberate $5 error and documents the correction.",
+   tags:["Payroll","Reconciliation","Controls"]}
+];
+
+const filtersEl = document.getElementById("filters");
+const ledger = document.getElementById("ledger");
+const countEl = document.getElementById("count");
+let active = "All";
+
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+
+function render(){
+  const live = PROJECTS.filter(p=>p.live);
+  const shown = live.filter(p=>active==="All"||p.area===active);
+  ledger.innerHTML = "";
+  if(!live.length){
+    ledger.innerHTML = '<li class="empty"><strong>The first case studies are being finished.</strong>Check back soon, or download the resume above in the meantime.</li>';
+    countEl.textContent = "";
+    return;
+  }
+  if(!shown.length){
+    ledger.innerHTML = '<li class="empty"><strong>No cases in this area yet.</strong>Choose another skill area.</li>';
+  }
+  shown.forEach(p=>{
+    const li = document.createElement("li");
+    li.className = "row";
+    li.innerHTML =
+      '<span class="pid">'+esc(p.id)+'</span>'+
+      '<div><h3><a href="projects/'+esc(p.slug)+'/">'+esc(p.title)+'</a></h3>'+
+      '<p>'+esc(p.blurb)+'</p>'+
+      '<div class="tags">'+p.tags.map(t=>'<span class="tag">'+esc(t)+'</span>').join("")+'</div></div>'+
+      '<a class="open" href="projects/'+esc(p.slug)+'/" aria-label="Open '+esc(p.title)+'">Open case</a>';
+    ledger.appendChild(li);
+  });
+  countEl.textContent = shown.length+(shown.length===1?" case":" cases");
+}
+
+function buildFilters(){
+  const live = PROJECTS.filter(p=>p.live);
+  if(!live.length){return;}
+  ["All"].concat(AREAS.filter(a=>live.some(p=>p.area===a))).forEach(a=>{
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.textContent = a;
+    b.setAttribute("aria-pressed", a===active);
+    b.addEventListener("click",()=>{
+      active = a;
+      filtersEl.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed", c.textContent===a));
+      render();
+    });
+    filtersEl.appendChild(b);
+  });
+}
+buildFilters();
+render();
+</script>
+</body>
+</html>
