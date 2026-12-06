@@ -1,0 +1,6 @@
+name,region,price,freight,duty_rate,handling,moq,defect,terms,lead,otif,risk,sust
+Supplier A,Asia-Pacific (overseas),3.05,0.4,0.075,0.1,150000,0.032,60,80,0.86,4,3
+Supplier B,South Asia (overseas),3.2,0.3,0.06,0.1,60000,0.02,45,60,0.9,3,4
+Supplier C,Mediterranean (overseas),3.55,0.22,0.05,0.09,30000,0.012,45,35,0.94,2,4
+Supplier D,Domestic (US),4.05,0.12,0.0,0.05,20000,0.008,30,14,0.97,1,3
+Supplier E,Nearshore Americas,3.75,0.16,0.0,0.07,40000,0.018,60,21,0.92,2,2

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SC04 Category strategy, RFQ and landed cost | Niko Utash</title>
+<meta name="description" content="Independent practice case: a category strategy, RFQ and total landed-cost comparison of five fictional towel bids, with a stress-tested scorecard and a primary and backup award.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f7f8fa;--surface:#fff;--ink:#1b2a41;--muted:#5b6677;--line:#dfe4ec;--accent:#0b6e6e;--tint:#e4f2f1;--warn:#fff4e5;--warnline:#e9c58f;
+--serif:"Newsreader",Georgia,"Times New Roman",serif;--sans:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root{--paper:#10161f;--surface:#171f2b;--ink:#e6ebf2;--muted:#9aa6b8;--line:#2a3546;--accent:#5cc4c0;--tint:#173033;--warn:#2b2417;--warnline:#6b5a33}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans)}a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:860px;margin:0 auto;padding:0 24px}
+.top{padding:20px 0;border-bottom:1px solid var(--line)}
+h1{font:600 clamp(1.8rem,4.6vw,2.7rem)/1.15 var(--serif);margin:28px 0 10px;letter-spacing:-.01em}
+h2{font:600 1.5rem/1.25 var(--serif);margin:40px 0 10px}
+.badge{display:inline-block;font-size:.85rem;font-weight:600;padding:3px 12px;border-radius:999px;background:var(--tint);color:var(--accent)}
+.lede{color:var(--muted);font-size:1.1rem;max-width:62ch}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:26px 0}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px}
+.stat b{display:block;font:600 2rem/1.1 var(--serif);color:var(--accent)}.stat span{display:block;margin-top:6px;color:var(--muted);font-size:.92rem;line-height:1.35}
+figure{margin:18px 0}figure img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
+figcaption{color:var(--muted);font-size:.9rem;margin-top:6px}
+ul.dls{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--surface);overflow:hidden}
+ul.dls li{display:flex;align-items:center;gap:16px;padding:14px 18px;border-top:1px solid var(--line)}ul.dls li:first-child{border-top:0}
+a.dl{flex:1;text-decoration:none;color:inherit;display:block}a.dl:hover .dn{text-decoration:underline}
+.dn{display:block;font-weight:600;color:var(--accent)}.dd{display:block;color:var(--muted);font-size:.93rem}.ds{color:var(--muted);font-size:.88rem;white-space:nowrap}
+.note{background:var(--warn);border:1px solid var(--warnline);border-radius:10px;padding:14px 18px;margin:26px 0}
+ol.steps,ul.plain{padding-left:1.2em}ol.steps li,ul.plain li{margin:6px 0}
+footer{border-top:1px solid var(--line);margin-top:48px;padding:24px 0 40px;color:var(--muted);font-size:.92rem}
+</style></head><body>
+<div class="top"><div class="wrap"><a href="../../">&larr; All case studies</a></div></div>
+<main class="wrap">
+<h1>Which supplier should win: the cheapest bid, or the cheapest to own?</h1>
+<p style="display:flex;flex-wrap:wrap;align-items:center;gap:10px"><span class="badge">Independent practice case</span><span>SC04 | Category strategy and sourcing | Fictional bids</span></p>
+<p class="lede">I ran a sourcing event for a fictional hotel group's bath towels: a category strategy, an RFQ with evaluation rules fixed in advance, five bids compared on total cost of ownership, a scorecard stress-tested against different weights, and a primary and backup award.</p>
+<div class="stats">
+<div class="stat"><b>+31%</b><span>freight, duty and other costs added to the lowest-priced bid</span></div>
+<div class="stat"><b>3 of 5</b><span>weight scenarios won by the recommended primary</span></div>
+<div class="stat"><b>35%</b><span>cost weight from which the primary stays first</span></div>
+<div class="stat"><b>$42.9K</b><span>modeled yearly cost of picking the lowest price over the winner</span></div>
+</div>
+<h2>What I found</h2>
+<ul class="plain">
+<li><b>The lowest unit price failed the gates.</b> Supplier A was cheapest per towel but missed both minimums (3.2% defects against a 3.0% limit, 86% OTIF against 88%), so it was not eligible however low its price.</li>
+<li><b>Prices hid very different extra costs.</b> Freight, duty, order size, lead time and defects added 31% to Supplier A's price but only 6% to Supplier D's. Ranked by unit price the order was A, B, C, E, D; ranked by total cost it was B, A, E, C, D.</li>
+<li><b>The winner depends on the weights, so I tested them.</b> Supplier B won 3 of 5 weight scenarios; Supplier C won the resilience-focused and quality-focused ones. Sweeping the cost weight, B stays first from 35% upward.</li>
+<li><b>Recommendation: 70% to Supplier B, 30% to Supplier C.</b> The backup costs about $29.3K a year in modeled terms, which is the price of a second live source.</li>
+<li><b>Negotiation targets are worth about $35K a year in modeled terms</b>, led by a lower backup price, a smaller minimum order and a defect cap with chargeback.</li>
+</ul>
+<figure><img src="tco_components.png" alt="Stacked bars of the costs each bid's unit price leaves out" width="1440" height="680"><figcaption>What each bid's unit price leaves out, per towel, net of the payment-terms credit.</figcaption></figure>
+<figure><img src="weight_sweep.png" alt="Line chart of weighted scores as the cost weight changes" width="1440" height="600"><figcaption>Weighted score by supplier as the weight on cost changes. Supplier A is excluded for failing the gates.</figcaption></figure>
+<h2>How it was built</h2>
+<ol class="steps">
+<li>Chose a category and wrote the strategy and sourcing scope: demand, specification, service levels and constraints.</li>
+<li>Drafted an RFQ with a price sheet, service minimums, a question period and evaluation rules, all fixed before bids arrive.</li>
+<li>Created five fictional bids and calculated total cost of ownership per towel: price, freight, duty, handling, inventory carrying, defects and a payment-terms credit, each with a labelled assumption.</li>
+<li>Screened bids against two gates, then scored eligible bids on cost, quality, OTIF, risk and sustainability.</li>
+<li>Re-scored under five weight scenarios and swept the cost weight to see where the award changes.</li>
+<li>Wrote a negotiation log, a contract term matrix and a 90-day review plan, then checked everything a second way with a Python script and a QA tab.</li>
+</ol>
+<h2>Downloads</h2>
+<ul class="dls"><li><a class="dl" href="SC04_RFQ_Hotel_Bath_Towels.pdf" download><span class="dn">RFQ (PDF, 3 pages)</span><span class="dd">Scope, specification, service minimums, price sheet, timeline and evaluation rules.</span></a><span class="ds">8 KB</span></li><li><a class="dl" href="SC04_Category_Strategy_and_Scope.pdf" download><span class="dn">Category strategy and sourcing scope (PDF, 1 page)</span><span class="dd">Category profile, risks, strategy and decision plan.</span></a><span class="ds">4 KB</span></li><li><a class="dl" href="SC04_Award_Recommendation.pdf" download><span class="dn">Award recommendation (PDF, 1 page)</span><span class="dd">Primary and backup award, scorecard, sensitivity, negotiation priorities and 90-day review.</span></a><span class="ds">108 KB</span></li><li><a class="dl" href="SC04_Bid_Comparison_Workbook.xlsx" download><span class="dn">Bid comparison workbook (Excel)</span><span class="dd">Bids, landed cost, scorecard, sensitivity, negotiation log, contract matrix, review cadence and QA.</span></a><span class="ds">29 KB</span></li><li><a class="dl" href="sc04_bids.csv" download><span class="dn">Bid data (CSV)</span><span class="dd">The five fictional bids.</span></a><span class="ds"><1 KB</span></li><li><a class="dl" href="independent_check.py" download><span class="dn">Independent check (Python)</span><span class="dd">Recalculates costs, scores, scenarios and the sweep outside Excel; matches the workbook.</span></a><span class="ds">4 KB</span></li></ul>
+<div class="note"><b>Read this as a method demonstration.</b> The suppliers, bids, duty rates and ratings are fictional, and the bids were designed so the cheapest price is not the cheapest to own. Duty rates are scenario inputs, not customs determinations. The RFQ and contract positions are educational examples, not legal advice or executed documents. This is not a real sourcing event and does not show experience with any sourcing or contract system.</div>
+</main>
+<footer><div class="wrap">Niko Utash | <a href="../../">Back to portfolio</a> | <a href="https://www.linkedin.com/in/nikolaus-utash" rel="noopener">LinkedIn</a></div></footer>
+</body></html>
