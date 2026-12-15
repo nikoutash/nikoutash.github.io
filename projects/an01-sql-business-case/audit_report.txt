@@ -1,0 +1,96 @@
+
+== 1. Row counts (database vs CSV files) ==
+PASS  customers: database rows  (got 300, expected 300)
+PASS  customers: CSV rows equal database rows  (got 300, expected 300)
+PASS  suppliers: database rows  (got 12, expected 12)
+PASS  suppliers: CSV rows equal database rows  (got 12, expected 12)
+PASS  products: database rows  (got 120, expected 120)
+PASS  products: CSV rows equal database rows  (got 120, expected 120)
+PASS  orders: database rows  (got 6800, expected 6800)
+PASS  orders: CSV rows equal database rows  (got 6800, expected 6800)
+PASS  order_lines: database rows  (got 20491, expected 20491)
+PASS  order_lines: CSV rows equal database rows  (got 20491, expected 20491)
+PASS  shipments: database rows  (got 1650, expected 1650)
+PASS  shipments: CSV rows equal database rows  (got 1650, expected 1650)
+
+== 2. Uniqueness of keys ==
+PASS  customers.customer_id is unique  (got 0, expected 0)
+PASS  suppliers.supplier_id is unique  (got 0, expected 0)
+PASS  products.product_id is unique  (got 0, expected 0)
+PASS  products.sku is unique  (got 0, expected 0)
+PASS  orders.order_id is unique  (got 0, expected 0)
+PASS  shipments.shipment_id is unique  (got 0, expected 0)
+PASS  order_lines (order_id, line_no) is unique  (got 0, expected 0)
+
+== 3. Foreign keys with no parent row ==
+PASS  orders.customer_id has no orphans  (got 0, expected 0)
+PASS  order_lines.order_id has no orphans  (got 0, expected 0)
+PASS  order_lines.product_id has no orphans  (got 0, expected 0)
+PASS  products.supplier_id has no orphans  (got 0, expected 0)
+PASS  shipments.supplier_id has no orphans  (got 0, expected 0)
+PASS  shipments.product_id has no orphans  (got 0, expected 0)
+
+== 4. NULLs: never allowed vs allowed (known counts) ==
+PASS  customers.customer_name has no NULLs  (got 0, expected 0)
+PASS  customers.signup_date has no NULLs  (got 0, expected 0)
+PASS  customers.credit_limit has no NULLs  (got 0, expected 0)
+PASS  orders.customer_id has no NULLs  (got 0, expected 0)
+PASS  orders.order_date has no NULLs  (got 0, expected 0)
+PASS  orders.channel has no NULLs  (got 0, expected 0)
+PASS  orders.status has no NULLs  (got 0, expected 0)
+PASS  order_lines.product_id has no NULLs  (got 0, expected 0)
+PASS  order_lines.quantity has no NULLs  (got 0, expected 0)
+PASS  order_lines.unit_price has no NULLs  (got 0, expected 0)
+PASS  products.sku has no NULLs  (got 0, expected 0)
+PASS  products.unit_cost has no NULLs  (got 0, expected 0)
+PASS  products.list_price has no NULLs  (got 0, expected 0)
+PASS  products.category has no NULLs  (got 0, expected 0)
+PASS  products.supplier_id has no NULLs  (got 0, expected 0)
+PASS  suppliers.supplier_name has no NULLs  (got 0, expected 0)
+PASS  suppliers.country has no NULLs  (got 0, expected 0)
+PASS  shipments.supplier_id has no NULLs  (got 0, expected 0)
+PASS  shipments.product_id has no NULLs  (got 0, expected 0)
+PASS  shipments.po_date has no NULLs  (got 0, expected 0)
+PASS  shipments.promised_date has no NULLs  (got 0, expected 0)
+PASS  shipments.qty_ordered has no NULLs  (got 0, expected 0)
+PASS  customers.segment: known NULLs (allowed, treated as documented)  (got 11, expected 11)
+PASS  order_lines.discount_pct: known NULLs (allowed, treated as documented)  (got 6196, expected 6196)
+PASS  shipments.received_date: known NULLs (allowed, treated as documented)  (got 128, expected 128)
+PASS  shipments.qty_received: known NULLs (allowed, treated as documented)  (got 128, expected 128)
+PASS  suppliers.rating: known NULLs (allowed, treated as documented)  (got 2, expected 2)
+
+== 5. Domain and consistency rules ==
+PASS  order_lines.quantity is positive  (got 0, expected 0)
+PASS  order_lines.unit_price is positive  (got 0, expected 0)
+PASS  discount_pct is between 0 and 0.5 when present  (got 0, expected 0)
+PASS  orders.status is one of the three known values  (got 0, expected 0)
+PASS  orders.channel is one of the four known values  (got 0, expected 0)
+PASS  order dates fall inside 2024-01-01 to 2025-12-31  (got 0, expected 0)
+PASS  no order placed before the customer signed up  (got 0, expected 0)
+PASS  promised_date is not before po_date  (got 0, expected 0)
+PASS  received_date is not before po_date  (got 0, expected 0)
+PASS  qty_received never exceeds qty_ordered  (got 0, expected 0)
+PASS  received_date and qty_received are NULL together  (got 0, expected 0)
+PASS  unit_price on order lines equals the product list_price  (got 0, expected 0)
+
+== 6. Query results reconcile with each other ==
+PASS  Q01 channel revenue total equals Q10 year-end cumulative (rounding tolerance 0.05)  (got 1186887.35, expected 1186887.34)
+PASS  Q04 segment revenue total equals Q01 channel revenue total (tolerance 0.05)  (got 1186887.34, expected 1186887.35)
+PASS  Q04 customers across segments equals the customers table  (got 300, expected 300)
+PASS  Q02 customers across tiers equals the customers table  (got 300, expected 300)
+PASS  Q15 open shipments across buckets equals NULL received_date count  (got 128, expected 128)
+PASS  Q07 total weekly units equals units sold in Q4 2025 on shipped orders  (got 16546, expected 16546)
+
+== 7. Independent recalculation with pandas (straight from the CSV files) ==
+PASS  Q01 channel net revenue matches pandas (every channel)  (got 1, expected 1)
+PASS  Q05 worst-margin SKUs: same 10 SKUs in the same order as pandas  (got 1, expected 1)
+PASS  Q10 monthly net revenue matches pandas (all 12 months)  (got 1, expected 1)
+PASS  Q14 top supplier COGS matches pandas  (got 114079.37, expected 114079.37)
+PASS  Q07 weekly units by channel match pandas (all 56 rows)  (got 1, expected 1)
+PASS  Q11 repeat customers across cohorts match pandas  (got 71, expected 71)
+
+== 8. One hand-checked order ==
+  lines: [('1', '4', '46.59', '0.05'), ('2', '6', '56.38', '0.0'), ('3', '7', '3.06', 'NULL'), ('4', '5', '54.4', '0.1')]
+PASS  order 4429 net revenue: SQL equals the hand calculation  (got 781.54, expected 781.54)
+
+77 of 77 tests pass.

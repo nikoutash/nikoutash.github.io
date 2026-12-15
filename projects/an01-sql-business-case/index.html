@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AN01 SQL business case | Niko Utash</title>
+<meta name="description" content="Independent practice case: fifteen SQL queries on a fictional supply company, validated by a 77-test audit and an independent recalculation. AI-assisted.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f7f8fa;--surface:#fff;--ink:#1b2a41;--muted:#5b6677;--line:#dfe4ec;--accent:#0b6e6e;--tint:#e4f2f1;--warn:#fff4e5;--warnline:#e9c58f;
+--serif:"Newsreader",Georgia,"Times New Roman",serif;--sans:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root{--paper:#10161f;--surface:#171f2b;--ink:#e6ebf2;--muted:#9aa6b8;--line:#2a3546;--accent:#5cc4c0;--tint:#173033;--warn:#2b2417;--warnline:#6b5a33}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans)}a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:860px;margin:0 auto;padding:0 24px}
+.top{padding:20px 0;border-bottom:1px solid var(--line)}
+h1{font:600 clamp(1.8rem,4.6vw,2.7rem)/1.15 var(--serif);margin:28px 0 10px;letter-spacing:-.01em}
+h2{font:600 1.5rem/1.25 var(--serif);margin:40px 0 10px}
+.badge{display:inline-block;font-size:.85rem;font-weight:600;padding:3px 12px;border-radius:999px;background:var(--tint);color:var(--accent)}
+.lede{color:var(--muted);font-size:1.1rem;max-width:62ch}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:26px 0}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px}
+.stat b{display:block;font:600 2rem/1.1 var(--serif);color:var(--accent)}.stat span{display:block;margin-top:6px;color:var(--muted);font-size:.92rem;line-height:1.35}
+figure{margin:18px 0}figure img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
+figcaption{color:var(--muted);font-size:.9rem;margin-top:6px}
+ul.dls{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--surface);overflow:hidden}
+ul.dls li{display:flex;align-items:center;gap:16px;padding:14px 18px;border-top:1px solid var(--line)}ul.dls li:first-child{border-top:0}
+a.dl{flex:1;text-decoration:none;color:inherit;display:block}a.dl:hover .dn{text-decoration:underline}
+.dn{display:block;font-weight:600;color:var(--accent)}.dd{display:block;color:var(--muted);font-size:.93rem}.ds{color:var(--muted);font-size:.88rem;white-space:nowrap}
+.note{background:var(--warn);border:1px solid var(--warnline);border-radius:10px;padding:14px 18px;margin:26px 0}
+ol.steps,ul.plain{padding-left:1.2em}ol.steps li,ul.plain li{margin:6px 0}
+footer{border-top:1px solid var(--line);margin-top:48px;padding:24px 0 40px;color:var(--muted);font-size:.92rem}
+</style></head><body>
+<div class="top"><div class="wrap"><a href="../../">&larr; All case studies</a></div></div>
+<main class="wrap">
+<h1>What do fifteen SQL queries say about a supply company's sales and suppliers?</h1>
+<p style="display:flex;flex-wrap:wrap;align-items:center;gap:10px"><span class="badge">Independent practice case</span><span class="badge">AI-assisted SQL</span><span>AN01 | SQL and data quality | Fictional data</span></p>
+<p class="lede">I built a fictional company database, answered fifteen business questions about its customers, margins, suppliers and open purchase orders, and tested the data and the results with a 77-test audit before reporting anything.</p>
+<div class="note" style="margin-top:0"><b>How this was made.</b> The dataset, SQL, audit tests and write-up were prepared with an AI assistant (Claude). The queries are not presented as independently hand-written, and this page is not a coding test. What it shows is the analysis, the validation and the documentation, with every file available to re-run.</div>
+<div class="stats">
+<div class="stat"><b>77 of 77</b><span>audit and validation tests pass</span></div>
+<div class="stat"><b>15</b><span>queries: joins, CTEs, windows, cohorts, NULL handling</span></div>
+<div class="stat"><b>44%</b><span>of 2025 revenue came from wholesale orders</span></div>
+<div class="stat"><b>4 of 10</b><span>lowest-margin high-volume SKUs lose money</span></div>
+</div>
+<h2>What I found</h2>
+<ul class="plain">
+<li><b>Wholesale carries the year.</b> 514 wholesale orders (17.5% of the total) produced $522K of the $1.19M net revenue.</li>
+<li><b>Some popular products lose money.</b> Four of the ten lowest-margin SKUs with 200+ units lose a combined $1,146 after discounts; the worst, SKU-0049, sold 712 units at a -2.1% margin.</li>
+<li><b>Revenue is seasonal.</b> Monthly revenue ran from $43.9K in June to $157.4K in October.</li>
+<li><b>Three suppliers cause most of the lateness.</b> Suppliers B, C and J account for 16 of 23 supplier-months with under 60% on-time receipts.</li>
+<li><b>57 open purchase orders are past due</b>, covering 82,300 units. Four are more than 60 days late.</li>
+</ul>
+<figure><img src="monthly_revenue.png" alt="Bar chart of 2025 monthly net revenue with a cumulative line" width="1440" height="620"><figcaption>2025 net revenue by month, with the running total (query 10).</figcaption></figure>
+<figure><img src="worst_margin_skus.png" alt="Bar chart of the ten lowest-margin SKUs, four of them negative" width="1440" height="620"><figcaption>The ten lowest-margin SKUs with at least 200 units sold (query 5).</figcaption></figure>
+<figure><img src="late_suppliers.png" alt="Bar chart of months below 60% on-time by supplier with share of spend" width="1440" height="560"><figcaption>Supplier-months under 60% on-time receipts, with each supplier's share of 2025 cost of goods (queries 6 and 14).</figcaption></figure>
+<h2>How it was checked</h2>
+<ol class="steps">
+<li><b>Data audit:</b> row counts match the CSV files, keys are unique, no row lacks its parent, NULLs appear only where allowed, and values stay in sensible ranges.</li>
+<li><b>Cross-checks:</b> query outputs reconcile with each other, for example channel revenue equals the year-end cumulative from the monthly query, within one cent of rounding.</li>
+<li><b>Independent recalculation:</b> six results were recomputed in pandas directly from the CSV files and match exactly.</li>
+<li><b>Hand check:</b> one order was worked out on paper and matches the SQL.</li>
+</ol>
+<h2>Run it yourself</h2>
+<p>Download the data and scripts, unzip, and from that folder run <code>python3 audit_tests.py</code> and <code>python3 run_queries.py</code>. Only Python's built-in libraries are needed, plus pandas for one part of the audit. The database opens in any SQLite tool.</p>
+<h2>Downloads</h2>
+<ul class="dls"><li><a class="dl" href="AN01_Findings_Brief.pdf" download><span class="dn">Findings brief (PDF, 2 pages)</span><span class="dd">What the fifteen queries show, recommended actions, checks and limits.</span></a><span class="ds">283 KB</span></li><li><a class="dl" href="AN01_Query_Walkthrough.pdf" download><span class="dn">Query walkthrough (PDF, 3 pages)</span><span class="dd">How each query works, what to watch out for, and its result.</span></a><span class="ds">10 KB</span></li><li><a class="dl" href="AN01_Queries.sql" download><span class="dn">All fifteen queries (SQL)</span><span class="dd">Commented SQL for SQLite, one block per business question.</span></a><span class="ds">18 KB</span></li><li><a class="dl" href="AN01_Query_Results.xlsx" download><span class="dn">Query results (Excel)</span><span class="dd">Every query's output, one tab each, so no SQL is needed to read them.</span></a><span class="ds">21 KB</span></li><li><a class="dl" href="audit_report.txt" download><span class="dn">Audit report (text)</span><span class="dd">Output of the 77 data-audit and validation tests, all passing.</span></a><span class="ds">6 KB</span></li><li><a class="dl" href="AN01_Data_and_Scripts.zip" download><span class="dn">Data and scripts (ZIP)</span><span class="dd">Six CSV tables, the SQLite database, run_queries.py, audit_tests.py and the data generator.</span></a><span class="ds">661 KB</span></li></ul>
+<div class="note"><b>Read this as a method demonstration.</b> The data are synthetic and were built with seasonality, a few thin-margin products and uneven supplier reliability, so the findings show method, not real market behavior. Cohorts are small, comparisons are descriptive rather than causal, and this is not work for an employer or client.</div>
+</main>
+<footer><div class="wrap">Niko Utash | <a href="../../">Back to portfolio</a> | <a href="https://www.linkedin.com/in/nikolaus-utash" rel="noopener">LinkedIn</a></div></footer>
+</body></html>
