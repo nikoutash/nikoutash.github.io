@@ -1,0 +1,36 @@
+# FN01 sources
+
+All sources accessed 2026-12-08. IDs match the Market tab of `FN01_Hotel_DCF_Workbook.xlsx`.
+
+| ID | Indicator | Value | Period | Source | URL | Caveat |
+|---|---|---|---|---|---|---|
+| M01 | Population estimate, Burbank city | 103,533 | July 1, 2024 (V2024) | U.S. Census Bureau QuickFacts | https://census.gov/quickfacts/fact/table/burbankcitycalifornia,lamiradacitycalifornia,hesperiacitycalifornia/PST045224 | Down 3.5% from the 2020 base of 107,334 |
+| M02 | Median household income | 95,816 | 2019-2023, 2023 dollars | U.S. Census Bureau QuickFacts | https://census.gov/quickfacts/fact/table/burbankcitycalifornia,lamiradacitycalifornia,hesperiacitycalifornia/PST045224 | ACS 5-year estimate |
+| M03 | Households | 43,066 | 2019-2023 | U.S. Census Bureau QuickFacts | https://census.gov/quickfacts/fact/table/burbankcitycalifornia,lancastercitycalifornia/RHI225223 | ACS 5-year estimate |
+| M04 | Total retail sales | 5,103,667,000 | 2022 | U.S. Census Bureau QuickFacts | https://census.gov/quickfacts/fact/table/burbankcitycalifornia,pattersoncitycalifornia/RHI525223 | Published as $5,103,667 thousand |
+| M05 | Existing hotels (count) | 18 | As of 2025 | Visit Burbank / Burbank Hospitality Association annual report FY2024-25 | https://visitburbank.com/wp-content/uploads/2026/05/2024-25vb_annual_report_v-sm-e.pdf | Hotels with 25+ rooms pay the TBID assessment |
+| M06 | Existing hotel rooms, citywide | 2,719 | As of 2025 | Visit Burbank annual report FY2024-25 | https://visitburbank.com/wp-content/uploads/2026/05/2024-25vb_annual_report_v-sm-e.pdf | Report states 24% growth in inventory since 2015 |
+| M07 | Hotel occupancy | 0.763 | Year to June 30, 2025 | Visit Burbank annual report (STR data) | https://visitburbank.com/wp-content/uploads/2026/05/2024-25vb_annual_report_v-sm-e.pdf | Citywide average, all 18 hotels |
+| M08 | Average daily rate (ADR) | 189.56 | FY2024-25 | Visit Burbank annual report (STR data) | https://visitburbank.com/wp-content/uploads/2026/05/2024-25vb_annual_report_v-sm-e.pdf | Citywide average |
+| M09 | Revenue per available room (RevPAR) | 144.71 | FY2024-25 | Visit Burbank annual report (STR data) | https://visitburbank.com/wp-content/uploads/2026/05/2024-25vb_annual_report_v-sm-e.pdf | Citywide average |
+| M10 | Annual hotel room revenue | 140,400,000 | FY2024-25 | Visit Burbank annual report (STR data) | https://visitburbank.com/wp-content/uploads/2026/05/2024-25vb_annual_report_v-sm-e.pdf | Citywide total |
+| M11 | Visitor spending (all categories) | 843,000,000 | Latest report (Tourism Economics, Oct 2025) | Visit Burbank annual report | https://visitburbank.com/wp-content/uploads/2026/05/2024-25vb_annual_report_v-sm-e.pdf | Includes $161M on lodging; 7,880 jobs sustained by visitors |
+| M12 | Hollywood Burbank Airport passengers | 6,500,000 | 2024 | Visit Burbank annual report | https://visitburbank.com/wp-content/uploads/2026/05/2024-25vb_annual_report_v-sm-e.pdf | New 14-gate terminal planned to open October 2026 |
+| M13 | Pipeline: AC Hotel, 550 N Third St | 196 | Opening date TBD | Visit Burbank annual report | https://visitburbank.com/wp-content/uploads/2026/05/2024-25vb_annual_report_v-sm-e.pdf | Approved development |
+| M14 | Pipeline: La Terra Select, 777 Front St | 307 | Est. completion 2025-2026 | Visit Burbank annual report | https://visitburbank.com/wp-content/uploads/2026/05/2024-25vb_annual_report_v-sm-e.pdf | Mixed-use with 573 apartments |
+| M15 | Pipeline: Home2 Suites, 129 E Providencia Ave | 84 | Completion TBD | Visit Burbank annual report | https://visitburbank.com/wp-content/uploads/2026/05/2024-25vb_annual_report_v-sm-e.pdf | Approved development |
+| M16 | Pipeline: Aloft + Residence Inn, 2500 N Hollywood Way | 420 | City Council to consider early 2026 | Visit Burbank annual report | https://visitburbank.com/wp-content/uploads/2026/05/2024-25vb_annual_report_v-sm-e.pdf | Not yet approved when the report was written |
+| M17 | Competitor: Los Angeles Marriott Burbank Airport (rooms) | 488 | Directory listing | meetings-conventions.com | https://www.meetings-conventions.com/Meeting-Event-Venues/Burbank-CA/Convention-Centers | Third-party directory, not verified with operator |
+| M18 | Competitor: Hilton Garden Inn Burbank Downtown (rooms) | 209 | Directory listing | successfulmeetings.com | https://www.successfulmeetings.com/Meeting-Event-Venues/Burbank-CA/Hotels | Opened 2016; third-party directory |
+| M19 | Competitor: Courtyard Los Angeles Burbank Airport (rooms) | 190 | Directory listing | meetings-conventions.com | https://www.meetings-conventions.com/Meeting-Event-Venues/Burbank-CA/Convention-Centers | Third-party directory |
+| M20 | Competitor: Residence Inn Los Angeles Burbank/Downtown (rooms) | 166 | Directory listing | successfulmeetings.com | https://www.successfulmeetings.com/Meeting-Event-Venues/La-Crescenta-CA/Hotels | Third-party directory |
+| M21 | Competitor: Cambria Hotel Burbank Airport (rooms) | 150 | Directory listing | successfulmeetings.com | https://www.successfulmeetings.com/Meeting-Event-Venues/Burbank-CA/Hotels | Third-party directory |
+| M22 | Competitor: Ramada Burbank Airport (rooms) | 142 | Directory listing | successfulmeetings.com | https://www.successfulmeetings.com/Meeting-Event-Venues/Burbank-CA/Convention-Centers | Third-party directory; six hotels are a partial list |
+| M23 | Transient occupancy tax (hotel tax) receipts | 13,352,395 | FY2024-25 actual | City of Burbank proposed budget FY2026-27 | https://www.burbankca.gov/documents/d/financial-services/proposed-budget-fy-26-27-complete | General fund; paid by guests, not hotel revenue |
+| M24 | Transient occupancy tax rate | 0.1 | Current; unchanged since 1983 | City of Burbank (Measure C materials) | https://www.burbankca.gov/measure-c | Measure C on the Nov 3, 2026 ballot proposed 12% from Jan 1, 2027; outcome not verified here |
+| M25 | TBID assessment on room revenue | 0.0175 | From July 1, 2026 (was 1%) | City of Burbank staff report, Nov 18, 2025 | https://www.burbankca.gov/documents/d/city-clerks-office/sr-tbid-formation- | Applies to lodging with 25+ rooms; budget about $2.275M a year |
+| M26 | Development cost per room, select-service (median) | 223,000 | 2024 project budgets, HVS 2025 survey | Hotel Investment Today summary of HVS survey | https://www.hotelinvestmenttoday.com/Forecasts/Constrained-pipeline-could-present-strategic-openings-for-developers | National median; HVS says not to rely on it for actual projects |
+| M27 | Development cost per room, limited-service (median) | 168,000 | 2024 project budgets, HVS 2025 survey | Hotel Investment Today summary of HVS survey | https://www.hotelinvestmenttoday.com/Forecasts/Constrained-pipeline-could-present-strategic-openings-for-developers | Report gives a $167,000-$169,000 range; midpoint used |
+| M28 | Development cost per room, all product types (median) | 213,000 | 2025 project budgets, HVS 2026 survey | Hospitality Net summary of HVS survey | https://www.hospitalitynet.org/news/4133456/hvs-us-hotel-development-cost-survey-2026 | All six product types combined |
+
+Competitor room counts are third-party directory listings and were not verified with the operators. Hotel performance figures are published by Visit Burbank, citing STR. The Measure C outcome was not verified.
