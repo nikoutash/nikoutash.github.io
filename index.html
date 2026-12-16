@@ -81,42 +81,88 @@ footer a{color:var(--accent)}
 </footer>
 
 <script>
+// Canonical catalog: merge new project entries here, instead of replacing this file with an older copy.
 const PROJECTS = [
   {
     id: "SC01",
     area: "Supply chain",
     slug: "sc01-demand-forecast",
-    live: false,
+    live: true,
     title: "Demand forecast, accuracy report and S&OP review",
     blurb: "24-month SKU demand forecast comparing seasonal naive, moving average, and exponential smoothing.",
-    tags: ["Demand planning", "S&OP", "Excel"]
+    tags: ["Demand planning","S&OP","Excel"]
   },
   {
     id: "SC02",
     area: "Supply chain",
     slug: "sc02-launch-forecast",
-    live: false,
+    live: true,
     title: "New-product launch forecast without sales history",
     blurb: "Analog-based 12-week launch model updated after weeks 2 and 4 with observed sell-through.",
-    tags: ["Demand planning", "New products", "Excel"]
+    tags: ["Demand planning","New products","Excel"]
   },
   {
     id: "SC04",
     area: "Supply chain",
     slug: "sc04-category-strategy-rfq",
-    live: false,
+    live: true,
     title: "Category strategy, RFQ and total landed-cost comparison",
     blurb: "Five-supplier bid comparison, weighted scorecard, and total landed-cost model.",
-    tags: ["Procurement", "Sourcing", "TCO"]
+    tags: ["Procurement","Sourcing","TCO"]
+  },
+  {
+    id: "SC05",
+    area: "Supply chain",
+    slug: "sc05-supplier-control-tower",
+    live: true,
+    title: "Supplier risk control tower and shortage mitigation",
+    blurb: "Prioritizes shortages across 30 fictional suppliers and 200 SKUs, testing backup sourcing and remaining exposure.",
+    tags: ["Supplier risk","Shortage mitigation","Excel"]
+  },
+  {
+    id: "SC06",
+    area: "Supply chain",
+    slug: "sc06-fulfillment-kpi-standard-work",
+    live: true,
+    title: "Fulfillment-node KPI and standard-work pack",
+    blurb: "Daily warehouse KPI dashboard and standard-work pack with staffing sensitivity for 25% higher workload.",
+    tags: ["Fulfillment","KPI dashboard","Standard work"]
+  },
+  {
+    id: "SC07",
+    area: "Supply chain",
+    slug: "sc07-delivery-network",
+    live: true,
+    title: "Delivery network location and routing model",
+    blurb: "Compares one- and two-depot networks on delivery cost, routing, and service-level trade-offs.",
+    tags: ["Network design","Logistics","Unit economics"]
   },
   {
     id: "AN01",
     area: "Analytics",
     slug: "an01-sql-business-case",
-    live: false,
+    live: true,
     title: "SQL business case with tests",
     blurb: "Fifteen SQL queries across joins, CTEs, window ranking, and cohorts with 77 audit checks.",
-    tags: ["SQL", "Data quality", "AI-assisted"]
+    tags: ["SQL","Data quality","AI-assisted"]
+  },
+  {
+    id: "AN03",
+    area: "Analytics",
+    slug: "an03-logistics-degree-premium",
+    live: true,
+    title: "Degree premium in Los Angeles logistics",
+    blurb: "Weighted 2024 ACS analysis of wage differences in transportation and warehousing using R.",
+    tags: ["R","Econometrics","Public data"]
+  },
+  {
+    id: "AN04",
+    area: "Analytics",
+    slug: "an04-contact-center-staffing",
+    live: true,
+    title: "Contact-center demand forecasting and staffing",
+    blurb: "Tests interval-level volume forecasts and paid staffing requirements using fictional contact demand.",
+    tags: ["Forecasting","Workforce planning","Excel"]
   },
   {
     id: "FN01",
@@ -125,7 +171,7 @@ const PROJECTS = [
     live: true,
     title: "Hotel site feasibility study: Burbank, CA",
     blurb: "10-year unlevered DCF, 3x3 sensitivity, and supply pipeline review for a hypothetical 80-room hotel.",
-    tags: ["DCF", "Strategy", "Real estate"]
+    tags: ["DCF","Strategy","Real estate"]
   },
   {
     id: "FN02",
@@ -134,7 +180,25 @@ const PROJECTS = [
     live: true,
     title: "18-month operating, headcount & capex model",
     blurb: "Cash-runway, working-capital, and capex trade-off model evaluating a $480K automated die-cutter.",
-    tags: ["FP&A", "Capex", "Working capital"]
+    tags: ["FP&A","Capex","Working capital"]
+  },
+  {
+    id: "FN03",
+    area: "Finance",
+    slug: "fn03-consumer-loan-apr-pricing",
+    live: true,
+    title: "Consumer loan APR and dealer-pricing economics",
+    blurb: "Five-loan amortization, lifetime unit economics, and APR optimization for a fictional auto lender.",
+    tags: ["Loan modeling","Pricing","Financial analysis"]
+  },
+  {
+    id: "OP02",
+    area: "Operations",
+    slug: "op02-construction-document-control",
+    live: true,
+    title: "Construction document control and RFI management",
+    blurb: "Traces a fictional drawing conflict through revisions, RFI, submittals, change estimate, and look-ahead planning.",
+    tags: ["Project management","Document control","RFI"]
   }
 ];
 
