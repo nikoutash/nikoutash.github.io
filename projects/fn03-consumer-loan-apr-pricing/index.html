@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FN03: Consumer Loan APR &amp; Dealer-Pricing Economics — Niko Utash</title>
+<meta name="description" content="Independent practice case: 5-loan amortization, lifetime unit economics, and dealer APR optimization for a fictional auto lender.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Newsreader:opsz,wght@6..72,600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f7f8fa;--surface:#fff;--ink:#1b2a41;--muted:#5b6677;--line:#dfe4ec;--accent:#0b6e6e;--tint:#e4f2f1;--warn:#fff4e5;--warnline:#e9c58f;
+--serif:Newsreader,Georgia,Times New Roman,serif;--sans:Hanken Grotesk,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root{--paper:#10161f;--surface:#171f2b;--ink:#e6ebf2;--muted:#9aa6b8;--line:#2a3546;--accent:#5cc4c0;--tint:#173033;--warn:#2b2417;--warnline:#6b5a33}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans)}
+@media (max-width:640px){body{font-size:16px}}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:860px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line);padding:20px 0}
+header.top a{font-weight:500;text-decoration:none}
+h1{font:600 clamp(1.8rem,4.6vw,2.7rem)/1.15 var(--serif);margin:28px 0 10px;letter-spacing:-.01em}
+h2{font:600 1.5rem/1.25 var(--serif);margin:40px 0 10px}
+.badges{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 0 14px;font-size:.9rem;color:var(--muted)}
+.badge{display:inline-block;font-size:.85rem;font-weight:600;padding:3px 12px;border-radius:999px;background:var(--tint);color:var(--accent)}
+.lede{font-size:1.1rem;line-height:1.55;max-width:62ch;margin:0 0 16px}
+.note{background:var(--warn);border:1px solid var(--warnline);border-radius:10px;padding:14px 18px;margin:26px 0}
+.note.under-lede{margin-top:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:26px 0}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px}
+.stat b{display:block;font:600 2rem/1.1 var(--serif);color:var(--accent)}
+.stat span{display:block;margin-top:6px;color:var(--muted);font-size:.92rem;line-height:1.35}
+ul.findings,ol.steps{padding-left:22px;margin:10px 0 0}
+ul.findings li,ol.steps li{margin:0 0 10px}
+figure{margin:24px 0}
+figure img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
+figcaption{margin-top:8px;color:var(--muted);font-size:.9rem;line-height:1.45}
+ul.dls{list-style:none;padding:0;margin:12px 0 0;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+ul.dls li{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 18px;border-bottom:1px solid var(--line)}
+ul.dls li:last-child{border-bottom:0}
+a.dl{display:block;text-decoration:none;min-width:0}
+span.dn{display:block;font-weight:600;color:var(--accent)}
+span.dd{display:block;font-size:.92rem;color:var(--muted)}
+span.ds{font-size:.88rem;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+footer{border-top:1px solid var(--line);margin-top:48px;padding:24px 0 40px;color:var(--muted);font-size:.92rem}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a href="../../index.html">&larr; All case studies</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>What APR maximizes risk-adjusted dealer loan economics?</h1>
+
+  <p class="badges">
+    <span class="badge">Independent practice case</span>
+    <span class="badge">Synthetic data</span>
+    <span>FN03 | Finance &amp; pricing | Consumer loan APR &amp; dealer-pricing model</span>
+  </p>
+
+  <p class="lede">
+    I built a 5-loan amortization, unit-economics, and dealer APR optimization workbook for a fictional auto lender (Cascadia Auto Finance). Testing seven note rates from 5.50% to 11.50% across conversion elasticity and adverse-selection loss shows that an 8.50% note rate (9.07% Effective APR) maximizes monthly cohort contribution at $420,067.
+  </p>
+
+  <div class="note under-lede">
+    <strong>Synthetic practice case:</strong> Cascadia Auto Finance and all loan principals, note rates, dealer reserves, funding costs, conversion curves, and loss assumptions are 100% synthetic inputs. Real consumer lending requires Regulation Z APR compliance, state usury checks, ASC 310-20 fee deferral, and CECL provisioning.
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>8.50%</b><span>Optimal Near-Prime note rate (9.07% Effective APR)</span></div>
+    <div class="stat"><b>$420.1K</b><span>Peak monthly cohort net contribution (290 loans)</span></div>
+    <div class="stat"><b>$1,891</b><span>Top unit net margin (L04 Non-Prime Truck, 2.38% ROA)</span></div>
+    <div class="stat"><b>5 / 5</b><span>Loans amortize to $0.00 with 100% principal parity</span></div>
+  </div>
+
+  <h2>What I found</h2>
+  <ul class="findings">
+    <li><strong>8.50% Note Rate (9.07% APR) is the profit-maximizing sweet spot:</strong> On 1,000 monthly Near-Prime quotes ($30K, 60m), 8.50% converts 29.0% (290 loans) at 1.55% expected credit loss to generate $420,067/month ($1,449/loan).</li>
+    <li><strong>Sub-6.0% promo rates destroy value:</strong> At 5.50% note rate, high conversion (46.0%) cannot offset thin spread against 4.10% funding, 1.25% dealer reserve, $15/mo servicing, and 0.85% ECL—losing -$200,924/month (-$437/loan).</li>
+    <li><strong>Non-Prime outperforms Prime on risk-adjusted return:</strong> Across the 5-loan portfolio ($137,000 principal, $4,445.03 total net contribution), L04 Non-Prime Truck earns $1,890.65 (2.38% ROA) versus just $436.67 (0.43% ROA) for L01 Prime EV.</li>
+    <li><strong>Nominal Rate vs. Effective APR matters:</strong> Including upfront origination fees ($350–$495) lifts Effective APR by +39 bps to +171 bps above the contractual note rate (e.g., 5.90% note vs. 6.29% Effective APR on L01).</li>
+  </ul>
+
+  <figure>
+    <img src="apr_optimization_curve.png" width="1429" height="597" alt="Combo chart of monthly cohort net contribution and dealer conversion rate across 5.50% to 11.50% note rates, peaking at 8.50% ($420.1K/mo).">
+    <figcaption>Near-Prime APR optimization curve ($30K, 60 months, 1,000 quotes/mo): 8.50% note rate (9.07% APR) maximizes cohort net contribution at $420.1K/month.</figcaption>
+  </figure>
+
+  <figure>
+    <img src="loan_unit_economics_waterfall.png" width="1432" height="592" alt="Grouped and stacked bar chart comparing lifetime gross interest and fees against funding cost, dealer reserve, servicing, and expected credit loss across L01 through L05.">
+    <figcaption>Lifetime unit economics across five fictional auto loans (L01–L05): L04 Non-Prime leads at $1,891 net margin while L05 Subprime loses 46% of interest to ECL.</figcaption>
+  </figure>
+
+  <figure>
+    <img src="amortization_principal_vs_interest.png" width="1407" height="591" alt="Two-panel chart showing monthly principal versus interest split for L02 on the left and ending principal balances amortizing to $0.00 on the right.">
+    <figcaption>Level-payment principal vs. interest split (L02, left) and ending principal balances amortizing cleanly to $0.00 (right).</figcaption>
+  </figure>
+
+  <h2>How it was built</h2>
+  <ol class="steps">
+    <li>Defined five fictional auto loans (L01–L05) with principal, nominal rate, term, origination fee, dealer reserve, funding cost, servicing, and expected credit loss.</li>
+    <li>Calculated monthly payments with <code>PMT(rate/12, term, -principal)</code> and Effective APR with <code>RATE(term, -PMT, principal - fee)*12</code>.</li>
+    <li>Built full 60-month amortization schedules and verified <code>Ending Balance = $0.00</code> and <code>SUM(Principal) = Original Principal</code> across all 5 loans.</li>
+    <li>Modeled 7-tier APR optimization and a 5&times;5 Note Rate vs. Cost of Funds sensitivity grid, then verified 100% parity in Python (<code>independent_check.py</code>).</li>
+  </ol>
+
+  <h2>Downloads</h2>
+  <ul class="dls">
+    <li>
+      <a class="dl" href="FN03_Rate_Committee_Memo.pdf">
+        <span class="dn">Rate Committee Memo (PDF, 3 pages)</span>
+        <span class="dd">Executive recommendation, 5-loan &amp; APR optimization tables, three charts, and regulatory caveats.</span>
+      </a>
+      <span class="ds">PDF</span>
+    </li>
+    <li>
+      <a class="dl" href="FN03_Consumer_Loan_APR_Model.xlsx">
+        <span class="dn">Consumer Loan APR &amp; Pricing Workbook (XLSX, 9 tabs)</span>
+        <span class="dd">README, Summary, Assumptions, Loan_Portfolio, Amortization_Schedules, Unit_Economics, APR_Optimization, Sensitivity_Grid, QA.</span>
+      </a>
+      <span class="ds">XLSX</span>
+    </li>
+    <li>
+      <a class="dl" href="README.md">
+        <span class="dn">Project README (Markdown)</span>
+        <span class="dd">Six-section FD01 summary: question, provenance, method, findings, recommendation, limitations.</span>
+      </a>
+      <span class="ds">MD</span>
+    </li>
+    <li>
+      <a class="dl" href="independent_check.py">
+        <span class="dn">Independent Verification Script (Python)</span>
+        <span class="dd">Recalculates all 5 amortization schedules, APR optimization, and Excel Summary parity.</span>
+      </a>
+      <span class="ds">PY</span>
+    </li>
+  </ul>
+
+  <div class="note">
+    <strong>Read this as a method demonstration.</strong> This case demonstrates consumer-loan amortization, unit-economics decomposition, and dealer APR optimization on synthetic data. It does not substitute for regulated consumer lending compliance or actual dealer-rate administration.
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Niko Utash | <a href="../../index.html">Back to portfolio</a> | <a href="https://www.linkedin.com/">LinkedIn</a>
+  </div>
+</footer>
+</body>
+</html>
