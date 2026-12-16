@@ -1,0 +1,21 @@
+variable,label,type,source,notes
+puma,Public use microdata area,text,PUMS PUMA,Los Angeles County codes begin 037; PUMAs nest within counties.
+pwgtp,Person weight,integer,PUMS PWGTP,Weights all estimates.
+agep,Age in years,integer,PUMS AGEP,Restricted to 25-64.
+sex,Sex,integer,PUMS SEX,1 = male; 2 = female.
+schl,Educational attainment,integer,PUMS SCHL,Bachelor's or higher is SCHL >= 21.
+wagp,Wage and salary income,integer,PUMS WAGP,2023 dollars before adjustment.
+adjinc,Income adjustment factor,integer,PUMS ADJINC,1015250 for California; divide by 1e6.
+wkhp,Usual hours worked per week,integer,PUMS WKHP,Sample requires 35 or more.
+cow,Class of worker,integer,PUMS COW,Self-employed (6-7) excluded.
+occp,Occupation code,text,PUMS OCCP,Four-digit 2024 ACS occupation code.
+soc_major,SOC major group,text,2024 PUMS code list,First two digits of the SOC code.
+occ_group,Analysis occupation group,text,Derived,Seven groups from the occupation crosswalk.
+naicsp,Industry code,text,PUMS NAICSP,48-49 is transportation and warehousing.
+sector,Two-digit sector,text,Derived,First two characters of NAICSP.
+industry,Three-digit industry,text,Derived,Fixed effect; 485M mapped to 485.
+logi,Logistics indicator,integer,Derived,1 if sector is 48 or 49.
+ba,Bachelor's or higher,integer,Derived,1 if SCHL >= 21.
+female,Female indicator,integer,Derived,1 if SEX = 2.
+wage_2024,Annual wage in 2024 dollars,decimal,Derived,WAGP x ADJINC / 1e6.
+log_wage,Log annual wage,decimal,Derived,Natural log of wage_2024.

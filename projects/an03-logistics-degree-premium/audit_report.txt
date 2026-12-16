@@ -1,0 +1,136 @@
+AN03 | AUDIT REPORT
+Degree premium in Los Angeles transportation and warehousing
+Independent practice case | AI-assisted analysis
+Prepared: 11 December 2026
+Status: PASS, with disclosed limitations
+
+1. SCOPE
+--------
+Question: is the wage premium associated with a bachelor's degree smaller in
+Los Angeles transportation and warehousing (NAICS 48-49) than in the rest of
+Los Angeles County?
+Design: cross-sectional analysis of the 2024 ACS 1-year PUMS.
+Claim level: associations, not causal returns. Not employer or client work.
+
+2. SOURCE DATA
+--------------
+Source : U.S. Census Bureau, 2024 ACS 1-Year PUMS, California person file.
+File   : psam_p06.csv (70,114,146 bytes; 393,725 records).
+URL    : https://www2.census.gov/programs-surveys/acs/data/pums/2024/1-Year/csv_pca.zip
+Access : 11 December 2026.
+Checksum was not published by the source; the file was downloaded once and
+row count, column names and ADJINC were checked against the PUMS data dictionary.
+
+3. SAMPLE RECONCILIATION
+------------------------
+California person records                         393,725
+Los Angeles County records (PUMA ^037)             97,766
+Analysis sample                                    28,910
+  logistics (NAICS 48-49)                           1,582
+  outside logistics                                27,328
+  bachelor's or higher                             14,040
+Weighted population                             2,963,202
+  logistics                                         175,316
+  outside logistics                               2,787,886
+
+Filters: age 25-64; ESR 1-2; WAGP > 0; WKHP >= 35; COW not 6-7.
+All occupation codes in the analysis sample map to an SOC major group:
+zero unmapped OCCP values.
+
+4. HEADLINE RECONCILIATION
+--------------------------
+R (an03_analysis.R) and Python (independent_check.py) were run separately.
+The Python check rebuilds the design matrices by hand and uses clustered HC1
+covariance. Results agree to within 0.01 percentage points.
+
+                                      R          Python
+Raw premium, logistics              56.79%       56.79%
+Raw premium, outside                98.98%       98.98%
+Adjusted premium, logistics         29.15%       29.15%
+Adjusted premium, outside           62.45%       62.45%
+Pooled logistics premium            26.48%       26.48%
+Pooled interaction p              4.803e-06    4.803e-06
+Welch t                             8.600        8.600
+Welch p                           1.594e-16    1.594e-16
+
+Adjusted logistics 95% CI: 16.22% to 43.52%.
+Adjusted outside 95% CI  : 57.43% to 67.64%.
+The pooled interaction estimate is -22.24% (ratio of wage ratios), equivalent
+to -0.2516 log points; it is NOT 22 percentage points.
+
+5. STATISTICAL CHECKS
+---------------------
+- Weights: PWGTP applied in every descriptive and regression estimate.
+- Standard errors: cluster-robust by PUMA (71 clusters), HC1.
+- Welch t-test on log wages within logistics: t = 8.60, p < 0.001.
+- Chi-square, degree x occupation within logistics: 249.8, df = 6, p < 0.001.
+  A 10,000-draw Monte Carlo p-value is reported as 0.0001; the asymptotic
+  p-value is far smaller. Small cells make the asymptotic approximation
+  unreliable, so the conclusion is stated as p < 0.001.
+- Breusch-Pagan: p < 0.001; heteroskedasticity is present and accommodated
+  by robust standard errors.
+- VIF for the degree indicator: 1.26. No collinearity concern.
+- Largest Cook's distance: 0.194; 105 observations exceed 4/n, which is
+  expected at this sample size. Excluding influential points and low wages
+  leaves the estimate in the same range.
+- Residual SD (unweighted, log points): 0.64. Skew -1.18; excess kurtosis 4.21.
+  Inference relies on robust standard errors and n = 1,582, not on normality.
+
+6. SENSITIVITY
+--------------
+Main (weighted, industry FE)                 29.15%  (16.22 to 43.52)
+Unweighted                                   22.73%  ( 9.32 to 37.78)
+No industry fixed effects                    35.29%  (21.05 to 51.21)
+Excluding top-coded wages                    28.27%  (15.46 to 42.49)
+Excluding wages below $5,000                 27.05%  (14.26 to 41.27)
+Hourly wage instead of annual                28.97%  (16.05 to 43.32)
+Pooled varying-slope model                   26.48%  (13.57 to 40.86)
+
+All checks remain positive and statistically distinct from zero. The range
+(23% to 35%) is disclosed rather than hidden behind the headline.
+
+7. DATA QUALITY NOTES
+---------------------
+- Top-coding: WAGP caps at 678,000 (2023 dollars), or 688,340 in 2024 dollars.
+  Three logistics records are at the cap.
+- Low reports: 21 records report under $1,000 of annual wage income despite
+  usual hours of 35+. The headline keeps them because the sample rule is
+  transparent; the sensitivity check excludes wages below $5,000 and the
+  estimate moves from 29.1% to 27.0%.
+- Self-employment: COW 6-7 excluded so business income is not treated as wages.
+- Geography: PUMAs beginning 037 were verified against the 2020 tract-to-PUMA
+  crosswalk; PUMAs nest within counties.
+- No duplicate person records were introduced by the extract.
+- Missing data: the Census Bureau allocates income and occupation. No analysis
+  variable is missing in the extract; allocated values are retained.
+
+8. OUTPUT AND PRESENTATION CHECKS
+---------------------------------
+- Methods memo: 2 pages, Letter; footer on every page; AI disclosure on page 1;
+  public-data and non-causal statement in the footer.
+- Workbook: 10 tabs (README, Summary, Descriptives, Occupation, Tests,
+  Regression, Diagnostics, Sensitivity, QA, Data Dictionary); native chart on
+  Summary; no formula errors; all QA rows PASS.
+- Figures: 1440 px wide, 200 dpi, DejaVu Sans, consistent palette.
+- Page: "Independent practice case" badge, AI-assisted label, source line,
+  association caveat, and download links with sizes.
+- All numbers on the page, memo and workbook trace to an03_analysis.R.
+
+9. DISCLOSURES
+--------------
+- AI assisted with code, figure styling, workbook construction and prose.
+- The analysis is independent practice, not employer or client work.
+- The design is observational. It does not identify the causal return to a
+  degree, and it does not account for field of study, experience, firm size,
+  union status, benefits or cost of attendance.
+
+10. SIGN-OFF
+------------
+Reconciliation: PASS.
+Assumption checks: PASS, with heteroskedasticity and non-normal residuals
+disclosed and addressed by robust inference.
+Presentation: PASS.
+Residual risk: moderate. The main threat is selection, which the data cannot
+resolve. The estimate should be read as a conditional association.
+
+Prepared by: Niko Utash
