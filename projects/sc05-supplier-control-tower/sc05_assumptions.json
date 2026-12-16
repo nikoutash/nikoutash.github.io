@@ -1,0 +1,14 @@
+{
+  "horizon_days": 10,
+  "otif_red": 0.9,
+  "otif_green": 0.95,
+  "dos_red": 3,
+  "dos_green": 7,
+  "late_red": 7,
+  "expedite_per_unit": 4,
+  "backup_per_unit": 2.5,
+  "expedite_capacity": 30,
+  "backup_capacity": 35,
+  "priority_share": 0.6,
+  "cost_scale": 100
+}
