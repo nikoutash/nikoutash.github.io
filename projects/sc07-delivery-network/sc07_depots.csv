@@ -1,0 +1,5 @@
+depot,lat,lon,monthly_rent,daily_capacity,note
+Vernon,34.003,-118.23,11400,420,Central industrial zone
+Santa Fe Springs,33.942,-118.068,8900,420,Southeast industrial corridor
+Torrance,33.836,-118.315,12800,420,"South Bay, higher rent"
+Chatsworth,34.257,-118.6,7600,420,"Northwest, cheapest rent, farthest"

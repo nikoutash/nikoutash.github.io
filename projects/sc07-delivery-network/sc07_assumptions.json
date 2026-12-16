@@ -1,0 +1,22 @@
+{
+  "seed": 20261211,
+  "road_factor": 1.3,
+  "speed_mph": 24.0,
+  "vehicle_capacity_orders": 14,
+  "service_min_per_stop": 4.5,
+  "load_min_per_route": 12.0,
+  "driver_cost_per_hour": 32.5,
+  "shift_hours": 8.0,
+  "vehicle_cost_per_mile": 0.68,
+  "fuel_share_of_vehicle_cost": 0.34,
+  "fleet_lease_per_vehicle_day": 58.0,
+  "handling_cost_per_order": 1.1,
+  "depot_fixed_staff_per_day": 525.0,
+  "holding_cost_per_order_day": 0.38,
+  "service_standard_min": 50.0,
+  "service_target": 0.9,
+  "working_days_per_year": 260,
+  "intra_route_miles_per_stop": 1.15,
+  "demand_growth": 0.2,
+  "fuel_increase": 0.4
+}
