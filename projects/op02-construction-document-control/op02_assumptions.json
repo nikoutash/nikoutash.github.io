@@ -1,0 +1,17 @@
+{
+  "snapshot": "2027-01-11",
+  "room_width_ft": 24,
+  "room_depth_ft": 16,
+  "drawing_points_per_ft": 18,
+  "cabinet_x_start_ft": 14,
+  "cabinet_x_end_ft": 20,
+  "original_outlet_x_ft": 16,
+  "revised_outlet_x_ft": 21,
+  "co_labor_hours": 6,
+  "co_labor_rate": 55,
+  "co_material": 90,
+  "co_status": "Pending",
+  "calendar": "Calendar days; arrival = approval + lead days",
+  "baseline_finish": "2027-01-22",
+  "forecast_finish": "2027-01-24"
+}
