@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AN04 Contact-center staffing | Niko Utash</title>
+<meta name="description" content="Independent practice case: contact-center volume forecasting and interval staffing.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f7f8fa;--surface:#fff;--ink:#1b2a41;--muted:#5b6677;--line:#dfe4ec;--accent:#0b6e6e;--tint:#e4f2f1;--warn:#fff4e5;--warnline:#e9c58f;
+--serif:"Newsreader",Georgia,"Times New Roman",serif;--sans:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root{--paper:#10161f;--surface:#171f2b;--ink:#e6ebf2;--muted:#9aa6b8;--line:#2a3546;--accent:#5cc4c0;--tint:#173033;--warn:#2b2417;--warnline:#6b5a33}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans)}a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:860px;margin:0 auto;padding:0 24px}
+.top{padding:20px 0;border-bottom:1px solid var(--line)}
+h1{font:600 clamp(1.8rem,4.6vw,2.7rem)/1.15 var(--serif);margin:28px 0 10px;letter-spacing:-.01em}
+h2{font:600 1.5rem/1.25 var(--serif);margin:40px 0 10px}
+.badge{display:inline-block;font-size:.85rem;font-weight:600;padding:3px 12px;border-radius:999px;background:var(--tint);color:var(--accent)}
+.lede{color:var(--muted);font-size:1.1rem;max-width:62ch}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:26px 0}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px}
+.stat b{display:block;font:600 2rem/1.1 var(--serif);color:var(--accent)}.stat span{display:block;margin-top:6px;color:var(--muted);font-size:.92rem;line-height:1.35}
+figure{margin:18px 0}figure img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
+figcaption{color:var(--muted);font-size:.9rem;margin-top:6px}
+ul.dls{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--surface);overflow:hidden}
+ul.dls li{display:flex;align-items:center;gap:16px;padding:14px 18px;border-top:1px solid var(--line)}ul.dls li:first-child{border-top:0}
+a.dl{flex:1;text-decoration:none;color:inherit;display:block}a.dl:hover .dn{text-decoration:underline}
+.dn{display:block;font-weight:600;color:var(--accent)}.dd{display:block;color:var(--muted);font-size:.93rem}.ds{color:var(--muted);font-size:.88rem;white-space:nowrap}
+.note{background:var(--warn);border:1px solid var(--warnline);border-radius:10px;padding:14px 18px;margin:26px 0}
+ol.steps,ul.plain{padding-left:1.2em}ol.steps li,ul.plain li{margin:6px 0}
+footer{border-top:1px solid var(--line);margin-top:48px;padding:24px 0 40px;color:var(--muted);font-size:.92rem}
+@media (max-width:640px){body{font-size:16px}}
+</style></head><body>
+<div class="top"><div class="wrap"><a href="../../">&larr; All case studies</a></div></div>
+<main class="wrap"><h1>How should a contact center forecast demand and staff each interval?</h1>
+<p style="display:flex;flex-wrap:wrap;align-items:center;gap:10px"><span class="badge">Independent practice case</span><span class="badge">AI-assisted</span><span>AN04 | Workforce planning | Synthetic data</span></p>
+<p class="lede">This case forecasts 12 weeks of fictional contact demand and tests staffing on the final two weeks. A weekday and time-slot profile reduces forecast error and modeled capacity shortages, but needs more paid hours.</p>
+<div class="note" style="margin-top:0"><b>How this was made.</b> AI-assisted workbook, scripts, analysis and write-up. All data are fictional; modeled results are not achieved results.</div>
+<div class="stats"><div class="stat"><b>7.9%</b><span>profile WAPE, down from 25.6% (weeks 11-12)</span></div><div class="stat"><b>78.8%</b><span>reduction in modeled shortage agent-hours</span></div><div class="stat"><b>+796 h</b><span>extra paid agent-hours over the holdout</span></div><div class="stat"><b>147 / 280</b><span>intervals still understaffed under the plan</span></div></div>
+<h2>What I found</h2><ul class="plain"><li><b>Timing matters.</b> Weekday and slot averages cut WAPE from 25.6% to 7.9% on the same 280 unseen intervals.</li><li><b>Aggregate bias persists.</b> Both forecasts run 3.5% low despite the better distribution.</li><li><b>Capacity gaps shrink.</b> Shortage hours fall from 952.0 to 201.5 under the proposed interval plan.</li><li><b>More staffing costs time.</b> Scheduled hours rise from 2,280 to 3,076; excess hours rise from 38.5 to 84.0.</li><li><b>Do not claim a service-level gain.</b> 147 intervals remain understaffed; pilot flexible capacity and monitor actual queues.</li></ul>
+<figure><img src="forecast_accuracy.png" alt="Holdout WAPE falls from 25.6% to 7.9%; Monday demand varies by half-hour" width="1440" height="620"><figcaption>Holdout accuracy, weeks 11-12, and the first holdout Monday's demand profile.</figcaption></figure>
+<figure><img src="staffing_tradeoffs.png" alt="Shortage hours fall from 952 to 201.5 while paid hours increase by 796" width="1440" height="620"><figcaption>Two-week capacity gaps and scheduled agent-hours under existing and proposed staffing.</figcaption></figure>
+<h2>How it was built</h2><ol class="steps"><li>Generated 1,680 half-hour intervals across 12 weeks with weekday and intraday patterns.</li><li>Trained flat and weekday-slot averages on weeks 1-10, holding back weeks 11-12.</li><li>Calculated offered workload using AHT including after-call work; applied shrinkage and occupancy.</li><li>Compared scheduled and required agents, flagging shortage and excess intervals.</li><li>Independently recalculated the results in Python and checked 13 workbook QA tests.</li></ol>
+<h2>Downloads</h2><ul class="dls"><li><a class="dl" href="AN04_Staffing_Brief.pdf" download><span class="dn">Staffing brief (PDF, 2 pages)</span><span class="dd">Forecast, staffing gaps, recommendation and limitations.</span></a><span class="ds">158 KB</span></li><li><a class="dl" href="AN04_Contact_Center_Workbook.xlsx" download><span class="dn">Workbook (Excel)</span><span class="dd">Live forecast, staffing model, interval exceptions and QA.</span></a><span class="ds">210 KB</span></li><li><a class="dl" href="an04_intervals.csv" download><span class="dn">Interval data (CSV, 1,680 rows)</span><span class="dd">Twelve weeks of fictional contacts, handling time and staffing.</span></a><span class="ds">72 KB</span></li><li><a class="dl" href="generate_interval_data.py" download><span class="dn">Data generator (Python)</span><span class="dd">Fixed seed; reproducible dataset.</span></a><span class="ds">1 KB</span></li><li><a class="dl" href="independent_check.py" download><span class="dn">Independent check (Python)</span><span class="dd">Recalculates forecast accuracy and staffing metrics.</span></a><span class="ds">2 KB</span></li><li><a class="dl" href="an04_assumptions.json" download><span class="dn">Model assumptions (JSON)</span><span class="dd">Training split, shrinkage, occupancy and seed.</span></a><span class="ds">1 KB</span></li><li><a class="dl" href="sources.md" download><span class="dn">Sources and assumptions (Markdown)</span><span class="dd">Provenance and limitations.</span></a><span class="ds">1 KB</span></li><li><a class="dl" href="README.md" download><span class="dn">Reproduction guide (Markdown)</span><span class="dd">Instructions and case boundaries.</span></a><span class="ds">1 KB</span></li></ul><div class="note"><b>Read this as a method demonstration.</b> The synthetic data were designed with intraday and weekday patterns. This is a workload approximation, not Erlang C, a shift optimizer or an observed service-level improvement. No employer or client work or independent coding proficiency is claimed.</div></main><footer><div class="wrap">Niko Utash | <a href="../../">Back to portfolio</a> | <a href="https://www.linkedin.com/in/nikolaus-utash" rel="noopener">LinkedIn</a></div></footer></body></html>

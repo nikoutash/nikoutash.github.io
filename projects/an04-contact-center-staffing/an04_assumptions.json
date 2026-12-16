@@ -1,0 +1,11 @@
+{
+  "shrinkage": 0.25,
+  "occupancy": 0.85,
+  "interval_hours": 0.5,
+  "training_weeks": 10,
+  "holdout_weeks": [
+    11,
+    12
+  ],
+  "seed": 4104
+}
