@@ -1,0 +1,17 @@
+{
+  "facility": "Fulfillment Node Alpha (fictional)",
+  "hourly_labor_cost": 35,
+  "target_lines_per_hour": 100,
+  "target_picking_accuracy": 0.999,
+  "target_order_cycle_min": 35,
+  "target_dock_to_stock_min": 15,
+  "target_complete_order_fill": 0.99,
+  "target_labor_cost_per_shipped_order": 1.8,
+  "target_cycle_errors": 5,
+  "target_damaged_units": 3,
+  "target_late_dispatch_rate": 0.02,
+  "growth": 0.25,
+  "extra_direct_labor_hours": 12,
+  "dispatch_window_min": 48,
+  "notes": "All assumptions are illustrative. Scenario uses shipped-line workload as baseline, constant observed productivity and equal $35/hour rate; extra hours are aggregate direct labor, not a roster. No overtime premium, downstream bottlenecks or order-level fill inference."
+}

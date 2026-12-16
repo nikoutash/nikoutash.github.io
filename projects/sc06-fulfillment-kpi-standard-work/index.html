@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SC06 Fulfillment-node KPI and standard work | Niko Utash</title>
+<meta name="description" content="Independent practice case: daily warehouse KPIs, staffing sensitivity and standard work.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f7f8fa;--surface:#fff;--ink:#1b2a41;--muted:#5b6677;--line:#dfe4ec;--accent:#0b6e6e;--tint:#e4f2f1;--warn:#fff4e5;--warnline:#e9c58f;
+--serif:"Newsreader",Georgia,"Times New Roman",serif;--sans:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root{--paper:#10161f;--surface:#171f2b;--ink:#e6ebf2;--muted:#9aa6b8;--line:#2a3546;--accent:#5cc4c0;--tint:#173033;--warn:#2b2417;--warnline:#6b5a33}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans)}a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:860px;margin:0 auto;padding:0 24px}
+.top{padding:20px 0;border-bottom:1px solid var(--line)}
+h1{font:600 clamp(1.8rem,4.6vw,2.7rem)/1.15 var(--serif);margin:28px 0 10px;letter-spacing:-.01em}
+h2{font:600 1.5rem/1.25 var(--serif);margin:40px 0 10px}
+.badge{display:inline-block;font-size:.85rem;font-weight:600;padding:3px 12px;border-radius:999px;background:var(--tint);color:var(--accent)}
+.lede{color:var(--muted);font-size:1.1rem;max-width:62ch}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:26px 0}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px}
+.stat b{display:block;font:600 2rem/1.1 var(--serif);color:var(--accent)}.stat span{display:block;margin-top:6px;color:var(--muted);font-size:.92rem;line-height:1.35}
+figure{margin:18px 0}figure img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
+figcaption{color:var(--muted);font-size:.9rem;margin-top:6px}
+ul.dls{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--surface);overflow:hidden}
+ul.dls li{display:flex;align-items:center;gap:16px;padding:14px 18px;border-top:1px solid var(--line)}ul.dls li:first-child{border-top:0}
+a.dl{flex:1;text-decoration:none;color:inherit;display:block}a.dl:hover .dn{text-decoration:underline}
+.dn{display:block;font-weight:600;color:var(--accent)}.dd{display:block;color:var(--muted);font-size:.93rem}.ds{color:var(--muted);font-size:.88rem;white-space:nowrap}
+.note{background:var(--warn);border:1px solid var(--warnline);border-radius:10px;padding:14px 18px;margin:26px 0}
+ol.steps,ul.plain{padding-left:1.2em}ol.steps li,ul.plain li{margin:6px 0}
+footer{border-top:1px solid var(--line);margin-top:48px;padding:24px 0 40px;color:var(--muted);font-size:.92rem}
+@media (max-width:640px){body{font-size:16px}}
+</style></head><body>
+<div class="top"><div class="wrap"><a href="../../">&larr; All case studies</a></div></div>
+<main class="wrap"><h1>Can a fulfillment node absorb 25% more volume?</h1>
+<p style="display:flex;flex-wrap:wrap;align-items:center;gap:10px"><span class="badge">Independent practice case</span><span class="badge">AI-assisted</span><span>SC06 | Fulfillment operations | Synthetic data</span></p>
+<p class="lede">This case builds a daily warehouse KPI dashboard and a four-page standard-work pack from 20 fictional operating days. It tests 25% workload growth against fixed and additional direct labor-hours, and validates the calculations against an independent event log and Python check.</p>
+<div class="note" style="margin-top:0"><b>How this was made.</b> AI-assisted analysis, code and write-up. All records are fictional, with the latest day adapted from a prior draft. The safety content is an educational example, not site-approved training.</div>
+<div class="stats">
+<div class="stat"><b>96.94</b><span>Lines per direct labor-hour, Oct 24 (target 100)</span></div>
+<div class="stat"><b>98.37%</b><span>Complete-order fill, Oct 24 (target 99%)</span></div>
+<div class="stat"><b>1,030</b><span>Unprocessed lines under 25% growth with fixed hours</span></div>
+<div class="stat"><b>+$420</b><span>Extra direct labor cost to cover growth workload</span></div>
+</div>
+<h2>What I found</h2>
+<ul class="plain">
+<li><b>Productivity is slightly below target.</b> The latest day picked 4,120 lines in 42.5 direct labor-hours, or 96.94 lines/hour, against a target of 100.</li>
+<li><b>Service needs attention despite high accuracy.</b> Picking accuracy is 99.93%, but complete-order fill is 98.37%; dock-to-stock averages 22 minutes against 15.</li>
+<li><b>Fixed labor cannot absorb growth.</b> At 5,150 lines of workload, fixed hours cover 80%, leaving 1,030 lines unprocessed.</li>
+<li><b>Extra capacity costs money.</b> Adding 12 direct labor-hours covers 100% of modeled lines for $420 more, with productivity falling to 94.50 lines per paid hour.</li>
+<li><b>The audit catches the deliberate error.</b> The recorded 12 cycle-count errors differ from 10 unique event IDs; the raw value is preserved and the KPI uses 10.</li>
+</ul>
+<figure><img src="daily_kpis.png" alt="Latest day falls below the 100 lines per hour and 99 percent complete-order fill targets" width="1440" height="620"><figcaption>Daily productivity and complete-order fill across 20 synthetic operating days, October 5-24, 2023.</figcaption></figure>
+<figure><img src="staffing_sensitivity.png" alt="Fixed hours leave 1030 lines unprocessed; extra hours cover modeled demand for 420 dollars more" width="1440" height="620"><figcaption>Twenty-five percent line-workload growth: fixed versus 12 additional direct labor-hours.</figcaption></figure>
+<h2>How it was built</h2>
+<ol class="steps">
+<li>Generated 20 daily records and an independent count-event log, preserving the supplied final-day raw values and labeling new assumptions.</li>
+<li>Calculated six operating KPIs using defined denominators, including elapsed minutes per timed order or receipt.</li>
+<li>Built a shift-start action board and mapped receiving, putaway, replenishment, picking and shipping with escalation conditions.</li>
+<li>Modeled fixed hours versus 12 extra direct labor-hours at 25% higher workload, tracking served lines, backlog and direct cost.</li>
+<li>Independently recalculated results, reconciled demand and detected the injected count error; 13 workbook checks passed.</li>
+</ol>
+<h2>Downloads</h2><ul class="dls"><li><a class="dl" href="SC06_Fulfillment_KPI_Brief.pdf" download><span class="dn">Fulfillment KPI brief (PDF, 2 pages)</span><span class="dd">Method, results, staffing trade-offs, recommendation and limitations.</span></a><span class="ds">174 KB</span></li><li><a class="dl" href="SC06_Standard_Work_Pack.pdf" download><span class="dn">Standard-work and shift meeting pack (PDF, 4 pages)</span><span class="dd">Shift board, process controls, escalation and governance.</span></a><span class="ds">12 KB</span></li><li><a class="dl" href="SC06_Fulfillment_KPI_Workbook.xlsx" download><span class="dn">Workbook (Excel)</span><span class="dd">Daily dashboard, live KPIs, shift board, staffing model and QA.</span></a><span class="ds">25 KB</span></li><li><a class="dl" href="sc06_daily_raw.csv" download><span class="dn">Daily raw data (CSV, 20 rows)</span><span class="dd">Orders, lines, labor, times, quality and safety inputs.</span></a><span class="ds">2 KB</span></li><li><a class="dl" href="sc06_cycle_count_log.csv" download><span class="dn">Cycle-count log (CSV, 148 rows)</span><span class="dd">Separate event IDs for the deliberate mismatch test.</span></a><span class="ds">7 KB</span></li><li><a class="dl" href="sc06_assumptions.json" download><span class="dn">Model assumptions (JSON)</span><span class="dd">Targets, labor rate and growth inputs.</span></a><span class="ds">&lt;1 KB</span></li><li><a class="dl" href="generate_warehouse_data.py" download><span class="dn">Data generator (Python)</span><span class="dd">Recreates both synthetic CSVs using a fixed seed.</span></a><span class="ds">2 KB</span></li><li><a class="dl" href="independent_check.py" download><span class="dn">Independent check (Python)</span><span class="dd">Recalculates KPIs, validates inputs and reconciles scenarios.</span></a><span class="ds">2 KB</span></li><li><a class="dl" href="sources.md" download><span class="dn">Source and assumptions log (Markdown)</span><span class="dd">Data provenance, original draft corrections and limits.</span></a><span class="ds">1 KB</span></li><li><a class="dl" href="README.md" download><span class="dn">Project README (Markdown)</span><span class="dd">Question, method, findings and reproduction instructions.</span></a><span class="ds">2 KB</span></li></ul><div class="note"><b>Read this as a method demonstration.</b> Synthetic inputs, illustrative targets and constant productivity do not establish actual site performance. Direct labor excludes indirect labor; elapsed-time totals are constructed. Line completion is not order-level fill. The model is not a feasible shift roster, and the standard-work pack does not replace authorized training. AI assistance was used for the code, analysis and write-up.</div></main>
+<footer><div class="wrap">Niko Utash | <a href="../../">Back to portfolio</a> | <a href="https://www.linkedin.com/in/nikolaus-utash" rel="noopener">LinkedIn</a></div></footer></body></html>

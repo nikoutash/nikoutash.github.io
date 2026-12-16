@@ -1,0 +1,7 @@
+# Source and assumptions log
+- Resume Gap Bridging Field Guide, SC06, p. 7: six-step fulfillment-node case and deliberate-error completion criterion (user-provided).
+- Resume Gap Case Studies: Design and Formatting Guide, December 2026, sections 2-15 (user-provided).
+- User-supplied prior AI draft: October 24, 2023, 850 shipped orders, 4,120 picked lines, 6,240 units, 42.5 direct labor-hours, 3 pick-error lines, 12 recorded count errors, 5 damaged units, 23 late dispatches, 1 simulated near miss, $35/hour, 48-minute dispatch window. These are synthetic, not observed.
+- Corrections: 4,120 / 42.5 = 96.94 (not 97.17); 6,240 / 4,120 = 1.51 units/line, not 7.3; 6,240 / 850 = 7.34 units/shipped order. 42.5 x $35 / 850 = $1.75. Original cycle time formula conflated labor and elapsed time; 38.4 and 22 minutes are retained as explicit synthetic elapsed-time assumptions using 32,640 minutes / 850 orders and 880 minutes / 40 receipts. Seven unshipped and seven partially shipped orders are new explicit assumptions: 857 due, 850 shipped, 843 complete. Complete-order fill = 843 / 857 = 98.37%. Cycle-count events are distinct from pick-error lines.
+- All additional daily records and event log entries generated with seed 606 in generate_warehouse_data.py; all targets, costs and extra labor assumptions in sc06_assumptions.json are illustrative.
+- No external data or safety standards were relied upon; this is not a site-approved SOP.
